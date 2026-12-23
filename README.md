@@ -2,6 +2,10 @@
 
 Spēlē ir 30 kārtas latviski un angliski. Seši ģimenes jautājumi ir sajaukti ar sešiem jautājumiem par Latvijas Ziemassvētku tradīcijām, citu zemju svētku paražām, āķīgiem uzdevumiem, desmit attēlu jautājumiem, piecām klausīšanās kārtām un vienu zīmēšanas kārtu. Sešos attēlu jautājumos jāatmin filmas nosaukums no oriģinālām pavedienu ilustrācijām. Katras kārtas noklusējuma laiks ir viena minūte.
 
+## GitHub Pages priekšskatījums
+
+Repozitorijs tiek publicēts ar GitHub Actions uz [GitHub Pages adresi](https://KOBriedis.github.io/Ziemassv-tku-viktor-na/). GitHub Pages ir statisks hostings, tāpēc šī adrese rāda publisko spēles saskarni, bet nevar uzturēt spēļu telpas, servera stāvokli vai tiešsaistes savienojumus. Lai spēlētu kopā vairākās ierīcēs, izmanto zemāk aprakstīto Render izvietošanu, Codespaces vai lokālo Node.js serveri.
+
 ## Pastāvīga spēles saite ar Render
 
 Render ir Node.js hostings, kas var darbināt spēli ar vienu HTTPS adresi. [Pievieno GitHub repozitoriju Render](https://dashboard.render.com/blueprints), izvēlies **New Blueprint** un `render.yaml` konfigurāciju. Failā jau iestatīts bezmaksas plāns, Frankfurtes reģions un spēles palaišanas komanda. Pēc izvietošanas atver Render piešķirto `onrender.com` adresi un izveido spēli. Šo adresi var izmantot arī spēlētāju telefoni. Bezmaksas serveris pēc neaktivitātes var iemigt; atverot saiti tas atkal startējas. Spēles telpas glabājas servera atmiņā.

@@ -64,6 +64,12 @@ small { font: inherit; }
 .hero-meta [lang="en"] { font-weight: 550; color: var(--quiet); }
 .hero-meta i { width: 3px; height: 3px; background: var(--gold-deep); border-radius: 50%; }
 
+.deployment-note { margin-top: 34px; padding: 18px 20px; border-color: #725e36; background: #302a1d; }
+.deployment-note strong { display: block; color: var(--gold); }
+.deployment-note p { margin-top: 3px; }
+.deployment-note small { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
+.deployment-note + .hero { margin-top: 14px; }
+
 .entry-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
 .entry-card, .panel, .gamebar { border: 1px solid var(--border); background: var(--panel); border-radius: 18px; }
 .entry-card { padding: 22px 23px; }
@@ -283,11 +289,11 @@ button.answer:disabled:not(.selected) { opacity: .52; }
 .answer-art { display: block; justify-self: center; width: min(100%, 55vh, 500px); aspect-ratio: 3 / 2; border-radius: 12px; object-fit: cover; }
 .scene-art { background-size: 303% 303%; background-repeat: no-repeat; background-position: var(--scene-x, .25%) var(--scene-y, .25%); }
 .question-card .question-image.scene-art { justify-self: center; width: min(100%, 46.5vh, 475px); aspect-ratio: 3 / 2; height: auto; max-height: none; }
-.sheet-family { background-image: url("/reveal-family.jpg"); }
-.sheet-traditions { background-image: url("/reveal-traditions.jpg"); }
-.sheet-stories { background-image: url("/reveal-stories.jpg"); }
-.sheet-latvia { background-image: url("/reveal-latvia.jpg"); }
-.sheet-movies { background-image: url("/reveal-movies.jpg"); }
+.sheet-family { background-image: url("./reveal-family.jpg"); }
+.sheet-traditions { background-image: url("./reveal-traditions.jpg"); }
+.sheet-stories { background-image: url("./reveal-stories.jpg"); }
+.sheet-latvia { background-image: url("./reveal-latvia.jpg"); }
+.sheet-movies { background-image: url("./reveal-movies.jpg"); }
 .sheet-latvia, .sheet-movies { background-size: 202% 202%; }
 .scene-2, .scene-5, .scene-8 { --scene-x: 50%; }
 .scene-3, .scene-6, .scene-9 { --scene-x: 99.75%; }

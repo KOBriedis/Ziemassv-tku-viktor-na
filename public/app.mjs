@@ -9,6 +9,9 @@ const privateResult = document.querySelector('#private-result');
 const letters = ['A', 'B', 'C', 'D'];
 const themes = ['ruby', 'blue', 'gold', 'jade'];
 const initialPin = new URLSearchParams(location.search).get('pin')?.replace(/\D/g, '').slice(0, 6) ?? '';
+const isGitHubPages = location.hostname.endsWith('.github.io');
+const appBase = new URL('./', document.baseURI);
+const assetUrl = path => new URL(String(path).replace(/^\/+/, ''), appBase).href;
 const storageKey = 'christmas-quiz-session-v1';
 const icons = {
   star: '<path d="M12 2.5c0 5.3 4.2 9.5 9.5 9.5-5.3 0-9.5 4.2-9.5 9.5 0-5.3-4.2-9.5-9.5-9.5 5.3 0 9.5-4.2 9.5-9.5Z"/>',
@@ -40,7 +43,7 @@ const categories = {
 const maxInkPoints = 1500;
 const maxInkStrokes = 100;
 
-let view = initialPin ? 'join' : 'home';
+let view = initialPin && !isGitHubPages ? 'join' : 'home';
 let connection;
 let state;
 let stream;
@@ -100,8 +103,13 @@ function avatar(id, size = '') {
 
 function home() {
   const count = network.generalCount + network.familyCount;
-  return `<section class="hero" aria-labelledby="hero-title">
-    <img class="hero-image" src="/cover.jpg" alt="" fetchpriority="high">
+  return `${isGitHubPages ? `<section class="panel deployment-note" role="status">
+    <strong>Publiskais priekšskatījums ir pieejams</strong>
+    <p>GitHub Pages var rādīt spēles saskarni, bet spēļu telpām nepieciešams Node.js serveris. Pilnai spēlei palaiž repozitoriju ar Render vai lokāli.</p>
+    <small lang="en">The public interface preview is available. Multiplayer rooms require the Node.js server; run the repository on Render or locally for the full game.</small>
+  </section>` : ''}
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-image" src="${assetUrl('/cover.jpg')}" alt="" fetchpriority="high">
     <div class="hero-shade"></div>
     <div class="hero-copy">
       ${eyebrow('star', 'Svētku spēle', 'Holiday game')}
@@ -117,7 +125,7 @@ function home() {
         <div><h2>Vadi spēli</h2><p class="entry-en" lang="en">Host a game</p></div>
       </div>
       <p class="entry-desc">Atver spēli uz lielā ekrāna un uzaicini ģimeni.<br><span lang="en">Open the game on the big screen and invite the family.</span></p>
-      ${button('create', 'Izveidot spēli', 'Create a game')}
+      ${button('create', 'Izveidot spēli', 'Create a game', 'primary', 'arrow', isGitHubPages)}
     </article>
     <article class="entry-card">
       <div class="entry-head">
@@ -125,7 +133,7 @@ function home() {
         <div><h2>Pievienojies</h2><p class="entry-en" lang="en">Join a game</p></div>
       </div>
       <p class="entry-desc">Ievadi spēles PIN un atbildi savā telefonā.<br><span lang="en">Enter the game PIN and answer on your phone.</span></p>
-      ${button('join-view', 'Ievadīt PIN', 'Enter PIN', 'secondary')}
+      ${button('join-view', 'Ievadīt PIN', 'Enter PIN', 'secondary', 'arrow', isGitHubPages)}
     </article>
   </div>`;
 }
@@ -172,7 +180,9 @@ function characterView() {
 function inviteLink() {
   const localHost = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   const origin = localHost ? network.addresses[0] ?? location.origin : location.origin;
-  return `${origin}/?pin=${state.code}`;
+  const url = new URL(appBase, origin);
+  url.searchParams.set('pin', state.code);
+  return url.href;
 }
 
 function hostLobby() {
@@ -266,7 +276,7 @@ function audioClipButton() {
 function promptCard(drawingRevealed = false) {
   const { lv, en, image, promptScene, audio } = state.question;
   const picture = sceneVisual(promptScene, 'question-image', 'role="img" aria-label="Attēla pavediens / Picture clue"')
-    || (image ? `<img class="question-image" src="${escape(image)}" alt="Attēla pavediens / Picture clue" fetchpriority="high">` : '');
+    || (image ? `<img class="question-image" src="${escape(assetUrl(image))}" alt="Attēla pavediens / Picture clue" fetchpriority="high">` : '');
   return `<section class="panel question-card${picture ? ' picture-card' : ''}">
       <div class="question-copy">
         ${drawingRevealed ? `<span class="over-label">${icon('pencil', 16)} ${bilingual('Zīmēšanas kārta', 'Drawing round')}</span>` :
@@ -286,7 +296,7 @@ function sceneVisual(sceneName, className, accessibility) {
 
 function revealVisual({ answerScene, image }) {
   return sceneVisual(answerScene, 'answer-art', 'aria-hidden="true"')
-    || (image ? `<img class="answer-art" src="${escape(image)}" alt="">` : '');
+    || (image ? `<img class="answer-art" src="${escape(assetUrl(image))}" alt="">` : '');
 }
 
 function answerReveal() {
@@ -509,10 +519,12 @@ function render() {
   else app.innerHTML = playing();
 
   const online = location.protocol === 'https:';
-  document.querySelector('.network > span:last-child').innerHTML = online
+  document.querySelector('.network > span:last-child').innerHTML = isGitHubPages
+    ? 'Publisks priekšskatījums <span class="network-en" lang="en">/ Public preview</span>'
+    : online
     ? 'Spēle tiešsaistē <span class="network-en" lang="en">/ Online game</span>'
     : 'Lokālā spēle <span class="network-en" lang="en">/ Local game</span>';
-  footer.innerHTML = `<span>${icon('wifi', 17)} <span>${online ? 'Pievienojieties ar spēles saiti <span lang="en">/ Join using the game link</span>' : 'Spēlējiet vienā Wi-Fi tīklā <span lang="en">/ Play on the same Wi-Fi network</span>'}</span></span><span>Latviski <span lang="en">/ English</span></span>`;
+  footer.innerHTML = `<span>${icon('wifi', 17)} <span>${isGitHubPages ? 'Piemērs ir pieejams publiski <span lang="en">/ Interface preview is public</span>' : online ? 'Pievienojieties ar spēles saiti <span lang="en">/ Join using the game link</span>' : 'Spēlējiet vienā Wi-Fi tīklā <span lang="en">/ Play on the same Wi-Fi network</span>'}</span></span><span>Latviski <span lang="en">/ English</span></span>`;
   const qr = document.querySelector('#invite-qr');
   if (qr) drawQr(qr, inviteLink());
   attachCanvases();
@@ -585,7 +597,8 @@ function stopClip() {
 async function playClip() {
   const path = state.question?.audio;
   if (!path) return;
-  if (clip.getAttribute('src') !== path) clip.src = path;
+  const source = assetUrl(path);
+  if (clip.getAttribute('src') !== source) clip.src = source;
   else clip.currentTime = 0;
   try {
     await clip.play();
@@ -902,7 +915,7 @@ function goHome() {
   closePersonalResult();
   stopClip();
   storeValue('sessionStorage', storageKey, null);
-  history.replaceState(null, '', '/');
+  history.replaceState(null, '', appBase);
   view = 'home';
   if (projectorMode) void toggleProjection(false);
   else render();
@@ -1017,7 +1030,9 @@ document.addEventListener('click', async event => {
     } else if (action === 'pick-character') {
       const { pin, name } = joinDraft;
       const session = await request(`/api/rooms/${pin}/join`, { name, avatar: control.dataset.character });
-      history.replaceState(null, '', `/?pin=${pin}`);
+      const page = new URL(appBase);
+      page.searchParams.set('pin', pin);
+      history.replaceState(null, '', page);
       connect(session);
       window.scrollTo(0, 0);
     } else if (action === 'answer') {
@@ -1104,11 +1119,13 @@ try {
 } catch {
   render();
 }
-request('/api/info').then(info => {
-  network = info;
-  for (const path of [...info.images, ...(info.revealSheets ?? [])]) {
-    const image = new Image();
-    image.src = path;
-  }
-  if (view === 'home' || (view === 'room' && state?.role === 'host' && state.phase === 'lobby')) render();
-}).catch(() => {});
+if (!isGitHubPages) {
+  request('/api/info').then(info => {
+    network = info;
+    for (const path of [...info.images, ...(info.revealSheets ?? [])]) {
+      const image = new Image();
+      image.src = assetUrl(path);
+    }
+    if (view === 'home' || (view === 'room' && state?.role === 'host' && state.phase === 'lobby')) render();
+  }).catch(() => {});
+}
