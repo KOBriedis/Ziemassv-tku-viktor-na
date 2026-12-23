@@ -1,0 +1,12 @@
+{
+  "name": "Ziemassvētku viktorīna",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "forwardPorts": [8787],
+  "portsAttributes": {
+    "8787": {
+      "label": "Ziemassvētku viktorīna",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postStartCommand": "bash .devcontainer/start-quiz.sh"
+}
