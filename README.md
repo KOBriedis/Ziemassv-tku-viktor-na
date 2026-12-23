@@ -4,7 +4,7 @@ Spēlē ir 30 kārtas latviski un angliski. Seši ģimenes jautājumi ir sajaukt
 
 ## Palaist pārlūkā no GitHub
 
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/KOBriedis/ziemassvetku-viktorina)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/KOBriedis/Ziemassv-tku-viktor-na)
 
 1. Atver pogu un izveido GitHub Codespace. Pēc startēšanas viktorīnas serveris tiek palaists automātiski.
 2. Codespace apakšējā panelī atver **PORTS** un pie porta `8787` atver **Open in Browser**.
