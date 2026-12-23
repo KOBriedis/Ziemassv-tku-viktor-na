@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { generalQuestions, familyQuestions } from './questions.mjs';
 import { characterById } from './public/characters.mjs';
 
-const port = Number(process.env.QUIZ_PORT || 8787);
+const port = Number(process.env.QUIZ_PORT || process.env.PORT || 8787);
 const bindAddress = process.env.QUIZ_BIND || '0.0.0.0';
 const publicDir = new URL('./public/', import.meta.url);
 const rooms = new Map();

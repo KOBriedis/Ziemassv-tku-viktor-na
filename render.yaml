@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: ziemassvetku-viktorina
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install --ignore-scripts
+    startCommand: npm start
+    healthCheckPath: /api/info
